@@ -28,16 +28,13 @@ class _BeritaAcaraListScreenState extends ConsumerState<BeritaAcaraListScreen> {
     super.dispose();
   }
 
-  void _onSearchChanged(String value) {
-    setState(() {
-      _searchQuery = value;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    final params = BeritaAcaraListParams(jenis: widget.jenis, search: _searchQuery);
-    final asyncData = ref.watch(beritaAcaraListProvider(params));
+    final params = BeritaAcaraListParams(
+      jenis: widget.jenis == 'semua' ? null : widget.jenis,
+      search: _searchQuery.isNotEmpty ? _searchQuery : null,
+    );
+    final listState = ref.watch(beritaAcaraListProvider(params));
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -56,12 +53,16 @@ class _BeritaAcaraListScreenState extends ConsumerState<BeritaAcaraListScreen> {
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(60),
+          preferredSize: const Size.fromHeight(70),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: TextField(
               controller: _searchController,
-              onChanged: _onSearchChanged,
+              onChanged: (value) {
+                setState(() {
+                  _searchQuery = value;
+                });
+              },
               decoration: InputDecoration(
                 hintText: 'Cari judul atau keterangan...',
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
@@ -77,7 +78,7 @@ class _BeritaAcaraListScreenState extends ConsumerState<BeritaAcaraListScreen> {
           ),
         ),
       ),
-      body: asyncData.when(
+      body: listState.when(
         data: (data) {
           if (data.isEmpty) {
             return Center(

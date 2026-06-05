@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../providers/dashboard_provider.dart';
 import '../../berita_acara/screens/berita_acara_screen.dart';
-
+import '../../usulan/screens/usulan_screen.dart';
+import '../../rpjm/screens/rpjm_screen.dart';
+import '../../rkpdesa/screens/rkpdesa_list_screen.dart';
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
 
@@ -252,7 +254,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             Expanded(
               child: AnimatedScaleButton(
                 onTap: () {
-                  _navigateToPlaceholder(context, 'Daftar RPJM');
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const RPJMScreen()));
                 },
                 child: _buildDocCard('RPJM', summary['rpjm']?.toString() ?? '0', 'Rencana Jangka Menengah', Icons.menu_book, const Color(0xFF6366F1)),
               ),
@@ -261,7 +263,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             Expanded(
               child: AnimatedScaleButton(
                 onTap: () {
-                  _navigateToPlaceholder(context, 'Daftar RKP Desa');
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const RKPDesaListScreen()));
                 },
                 child: _buildDocCard('RKP Desa', summary['rkpdesa']?.toString() ?? '0', 'Rencana Kerja Pemerintah', Icons.assignment, const Color(0xFF10B981)),
               ),
@@ -274,7 +276,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             Expanded(
               child: AnimatedScaleButton(
                 onTap: () {
-                  _navigateToPlaceholder(context, 'Daftar Usulan');
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const UsulanScreen()));
                 },
                 child: _buildDocCard('Usulan', summary['usulan']?.toString() ?? '0', 'Usulan masyarakat', Icons.how_to_vote, const Color(0xFFF59E0B)),
               ),
